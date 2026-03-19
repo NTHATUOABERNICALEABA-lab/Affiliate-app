@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leevo Affiliate App</title>
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<style>
+body { font-family: Arial; padding: 20px; max-width: 500px; margin:auto;}
+input, button { padding: 10px; margin: 5px 0; width: 100%; }
+.affiliate-link { background: #f0f0f0; padding: 10px; margin-top: 10px; word-wrap: break-word; }
+</style>
+</head>
+<body>
+<h2>Leevo Affiliate App</h2>
+
+<div id="auth">
+  <h3>Register / Login</h3>
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="register()">Register</button>
+  <button onclick="login()">Login</button>
+</div>
+
+<div id="dashboard" style="display:none;">
+  <h3>Welcome <span id="userEmail"></span></h3>
+  <button onclick="generateLink('PRODUCT001')">Generate Link: Product 1</button>
+  <button onclick="generateLink('PRODUCT002')">Generate Link: Product 2</button>
+  <div id="links"></div>
+  <h4>Your Earnings: $<span id="earnings">0</span></h4>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
